@@ -58,8 +58,11 @@ def save_all():
     persist_to_github()
 
 def is_admin(interaction: discord.Interaction) -> bool:
-    return bool(interaction.guild and isinstance(interaction.user, discord.Member)
-                and interaction.user.guild_permissions.administrator)
+    if not interaction.guild or not isinstance(interaction.user, discord.Member):
+        return False
+    perms = interaction.user.guild_permissions
+    # Administrator or Manage Server permission can manage the blacklist.
+    return perms.administrator or perms.manage_guild
 
 admin_only = app_commands.check(is_admin)
 
@@ -106,7 +109,7 @@ async def blacklist_remove(interaction: discord.Interaction, usuario_id: str):
     if str(user_id) not in blacklist:
         await interaction.response.send_message("Ese usuario no está en la lista negra.", ephemeral=True)
         return
-    del blacklist[user_id]
+    del blacklist[str(user_id)]
     save_all()
     await interaction.response.send_message(f"Usuario `{user_id}` eliminado de la lista negra.", ephemeral=True)
 
@@ -131,7 +134,7 @@ async def blacklist_check(interaction: discord.Interaction, usuario_id: str):
         await interaction.response.send_message("Ingresá un ID numérico válido de Discord.", ephemeral=True)
         return
     user_id = int(usuario_id)
-    status = "SÍ está en la lista negra." if user_id in blacklist else "NO está en la lista negra."
+    status = "SÍ está en la lista negra." if str(user_id) in blacklist else "NO está en la lista negra."
     await interaction.response.send_message(f"`{user_id}` {status}", ephemeral=True)
 
 bot.tree.add_command(blacklist_group)
