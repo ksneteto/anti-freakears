@@ -16,5 +16,11 @@
     "guild_id": 1587201918873374872,
     "time": "2027-01-01T20:31:14.450864+00:00",
     "reason": "Incluido en la lista negra"
+  },
+  {
+    "user_id": 1556653188852224121,
+    "guild_id": 1587201918873374872,
+    "time": "2027-01-02T11:10:03.615086+00:00",
+    "reason": "Incluido en la lista negra"
   }
 ]
